@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050814">
+<title>IYAD | محرك البحث الرسمي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-bg-hover: rgba(255, 255, 255, 0.11);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-strong: rgba(56, 189, 248, 0.58);
+  --accent: #38bdf8;
+  --text-main: #f8fafc;
+  --text-muted: #b6c4da;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  background: #050814;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.45;
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 420px;
+  height: 420px;
+  background: #0ea5e9;
+  top: -120px;
+  right: -80px;
+}
+
+.orb-2 {
+  width: 380px;
+  height: 380px;
+  background: #4f46e5;
+  bottom: 40px;
+  left: -100px;
+  animation-delay: -4s;
+}
+
+.orb-3 {
+  width: 280px;
+  height: 280px;
+  background: #06b6d4;
+  top: 42%;
+  left: 38%;
+  opacity: 0.25;
+  animation-delay: -8s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(35px, -25px) scale(1.08); }
+}
+
+header {
+  width: min(1120px, 92%);
+  margin: 18px auto 0;
+  height: 68px;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  position: sticky;
+  top: 14px;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 2px;
+}
+
+header nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.25s ease;
+}
+
+header nav a:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--glass-border-strong);
+  color: #fff;
+}
+
+main {
+  flex: 1;
+}
+
+.hero {
+  text-align: center;
+  padding: 82px 20px 30px;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #bae6fd;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: 800;
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.35));
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.9;
+  margin-bottom: 34px;
+}
+
+.search-box {
+  display: flex;
+  max-width: 700px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  padding: 8px;
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--glass-border-strong);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  padding: 13px 18px;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.search-box input::placeholder {
+  color: #9bb0cf;
+}
+
+.search-box button {
+  background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  color: white;
+  padding: 0 28px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.32);
+  transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.search-box button:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.42);
+}
+
+.search-box button:active {
+  transform: scale(0.96);
+}
+
+.history-wrap {
+  max-width: 700px;
+  margin: 18px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-item {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #dbeafe;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-item:hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.18);
+  color: #fff;
+}
+
+.clear-history {
+  background: transparent;
+  border: none;
+  color: #fca5a5;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  margin-right: 6px;
+  text-decoration: underline;
+}
+
+.results-section {
+  max-width: 840px;
+  margin: 26px auto 12px;
+  padding: 0 20px;
+  display: none;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.results-title {
+  color: #7dd3fc;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.clear-btn {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: #e2e8f0;
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.clear-btn:hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.result-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-hover);
+}
+
+.result-card .badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+  margin-bottom: 8px;
+}
+
+.result-card .badge.wiki {
+  background: rgba(99, 102, 241, 0.22);
+  border-color: rgba(129, 140, 248, 0.45);
+  color: #c7d2fe;
+}
+
+.result-card h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.result-card p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  word-break: break-word;
+}
+
+.result-card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #7dd3fc;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.result-card a:hover {
+  text-decoration: underline;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #cbd5e1;
+  padding: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  line-height: 1.8;
+}
+
+.services {
+  max-width: 1060px;
+  margin: 44px auto 30px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 34px 24px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-strong);
+  box-shadow: 0 18px 42px rgba(14, 165, 233, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.card .icon {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.card h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.card p {
+  color: var(--text-muted);
+  line-height: 1.85;
+  font-size: 14px;
+}
+
+.note {
+  text-align: center;
+  color: #93a7c4;
+  padding: 16px 20px 26px;
+  font-size: 13px;
+}
+
+footer {
+  width: min(1120px, 92%);
+  margin: 0 auto 18px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 18px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 62px;
+  }
+
+  .search-box button {
+    padding: 0 18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<header>
+  <div class="logo">IYAD.</div>
+  <nav>
+    <a href="#services">الخدمات</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="hero-badge">IYAD Search • المحرك الرسمي</span>
+    <h1>مرحباً بك في <span>IYAD</span></h1>
+    <p>محرك بحثك الخاص بواجهة زجاجية — ابحث في موقعك والموسوعة الحرة مباشرة هنا.</p>
+
+    <form class="search-box" id="searchForm">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="ابحث عن أي موضوع أو مشروع (مثال: برمجة، حاسبة، الذكاء الاصطناعي)..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">بحث 🔍</button>
+    </form>
+
+    <div class="history-wrap" id="historyWrap"></div>
+  </section>
+
+  <section class="results-section" id="resultsSection">
+    <div class="results-header">
+      <div class="results-title" id="resultsTitle">نتائج IYAD:</div>
+      <button type="button" class="clear-btn" id="clearResultsBtn">إخفاء النتائج</button>
+    </div>
+    <div id="resultsContainer"></div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="card">
+      <div class="icon">🔎</div>
+      <h2>بحث فوري باسمك</h2>
+      <p>يعرض مشاريع موقع IYAD ومعلومات حقيقية مباشرة داخل نفس الصفحة.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💻</div>
+      <h2>البرمجة وتطوير الويب</h2>
+      <p>واجهة زجاجية سريعة مبنية بـ HTML و CSS و JavaScript.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h2>الأمن السيبراني</h2>
+      <p>أساسيات الحماية والشبكات والعمل بدون كشف أي مفاتيح سرية.</p>
+    </div>
+  </section>
+
+  <p class="note">
+    منصة IYAD الرسمية — يبحث محلياً داخل مشاريعك ويجلب معلومات عامة من ويكيبيديا العربية بدون جوجل.
+  </p>
+</main>
+
+<footer>
+  © 2026 IYAD. All Rights Reserved.
+</footer>
+
+<script>
+const siteItems = [
+  {
+    title: "الآلة الحاسبة - IYAD",
+    desc: "أداة ويب لحساب الجذر التربيعي والأسس والأقواس من تطوير Iyad Mohamed Abdel Fattah.",
+    keywords: "حاسبة آلة حاسبة calculator رياضيات حساب",
+    url: "#services",
+    category: "مشروع IYAD"
+  },
+  {
+    title: "البرمجة وتطوير الويب",
+    desc: "صفحة المشاريع والتطبيقات المبنية بـ HTML و CSS و JavaScript.",
+    keywords: "برمجة ويب كود html css javascript موقع",
+    url: "#services",
+    category: "قسم IYAD"
+  },
+  {
+    title: "الأمن السيبراني",
+    desc: "ملخصات وأدوات حول أساسيات الحماية والشبكات وأنظمة التشغيل.",
+    keywords: "أمن سيبراني حماية شبكات لينكس ويندوز أمان",
+    url: "#services",
+    category: "قسم IYAD"
+  },
+  {
+    title: "ألعاب إياد",
+    desc: "قسم الألعاب المفضلة والتجارب على الكمبيوتر.",
+    keywords: "العاب ألعاب pc gta dragon ball",
+    url: "#services",
+    category: "قسم IYAD"
+  }
+];
+
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const resultsSection = document.getElementById("resultsSection");
+const resultsContainer = document.getElementById("resultsContainer");
+const resultsTitle = document.getElementById("resultsTitle");
+const clearResultsBtn = document.getElementById("clearResultsBtn");
+const historyWrap = document.getElementById("historyWrap");
+
+const HISTORY_KEY = "iyad_search_history";
+let searchHistory = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+
+function normalizeText(text) {
+  return String(text ?? "")
+    .toLowerCase()
+    .replace(/[إأآا]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .trim();
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function saveHistory(term) {
+  searchHistory = [term, ...searchHistory.filter((item) => item !== term)].slice(0, 5);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(searchHistory));
+  renderHistory();
+}
+
+function renderHistory() {
+  historyWrap.innerHTML = "";
+  if (searchHistory.length === 0) return;
+
+  searchHistory.forEach((term) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "history-item";
+    chip.textContent = term;
+    chip.addEventListener("click", () => {
+      searchInput.value = term;
+      syncQueryParam(term);
+      runSearch(term);
+    });
+    historyWrap.appendChild(chip);
+  });
+
+  const clearBtn = document.createElement("button");
+  clearBtn.type = "button";
+  clearBtn.className = "clear-history";
+  clearBtn.textContent = "مسح السجل";
+  clearBtn.addEventListener("click", () => {
+    searchHistory = [];
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+  });
+  historyWrap.appendChild(clearBtn);
+}
+
+function syncQueryParam(q) {
+  const url = new URL(window.location.href);
+  if (q) {
+    url.searchParams.set("q", q);
+  } else {
+    url.searchParams.delete("q");
+  }
+  window.history.replaceState({}, "", url);
+}
+
+async function runSearch(rawQuery) {
+  const query = rawQuery.trim();
+  if (!query) return;
+
+  const qNorm = normalizeText(query);
+
+  resultsSection.style.display = "block";
+  resultsTitle.textContent = `نتائج IYAD عن: "${query}"`;
+  resultsContainer.innerHTML = `<div class="empty-msg">جاري البحث عبر IYAD...</div>`;
+
+  // 1. البحث داخل محتوى موقعك أولاً
+  const localMatches = siteItems.filter((item) => {
+    const haystack = normalizeText(`${item.title} ${item.desc} ${item.keywords} ${item.category}`);
+    return haystack.includes(qNorm);
+  });
+
+  let html = localMatches
+    .map(
+      (item) => `
+        <div class="result-card">
+          <span class="badge">${escapeHtml(item.category)}</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.desc)}</p>
+          <a href="${escapeHtml(item.url)}">فتح داخل الموقع ←</a>
+        </div>
+      `
+    )
+    .join("");
+
+  // 2. جلب نتائج حقيقية عامة من ويكيبيديا العربية بدون أي مفتاح أو جوجل
+  try {
+    const res = await fetch(
+      `https://ar.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&origin=*&srlimit=5`
+    );
+    const data = await res.json();
+    const wikiResults = data.query?.search || [];
+
+    html += wikiResults
+      .map((item) => {
+        const cleanSnippet = String(item.snippet || "").replace(/<[^>]*>?/gm, "");
+        return `
+          <div class="result-card">
+            <span class="badge wiki">معلومة من الويب</span>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(cleanSnippet)}...</p>
+            <a href="https://ar.wikipedia.org/wiki/${encodeURIComponent(item.title)}" target="_blank" rel="noopener noreferrer">قراءة المقال كاملاً ←</a>
+          </div>
+        `;
+      })
+      .join("");
+  } catch {
+    // في حال عدم وجود إنترنت تظل نتائج موقعك ظاهرة
+  }
+
+  if (!html) {
+    html = `<div class="empty-msg">لا توجد نتائج مطابقة لـ "${escapeHtml(query)}". جرب كلمات أخرى.</div>`;
+  }
+
+  resultsContainer.innerHTML = html;
+}
+
+searchForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = searchInput.value.trim();
+  if (!q) {
+    searchInput.value = "";
+    searchInput.focus();
+    return;
+  }
+
+  searchInput.value = q;
+  saveHistory(q);
+  syncQueryParam(q);
+  runSearch(q);
+});
+
+clearResultsBtn.addEventListener("click", () => {
+  resultsSection.style.display = "none";
+  resultsContainer.innerHTML = "";
+  syncQueryParam("");
+});
+
+const initialQuery = new URLSearchParams(window.location.search).get("q");
+renderHistory();
+if (initialQuery) {
+  searchInput.value = initialQuery;
+  runSearch(initialQuery);
+}
+</script>
+
+</body>
+</html>
